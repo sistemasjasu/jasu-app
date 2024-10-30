@@ -9,6 +9,7 @@ import ContactForm from "../components/Contact/ContactForm";
 import {sendComment} from "../components/Queries/contact.graphql";
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import useAnalyticsEventTracker from '../components/Analytics/useAnalyticsEventTracker';
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -49,6 +50,9 @@ export default function Contact() {
     event.preventDefault();
     try {
       await submitMessage();
+      
+      const gaEventTracker = useAnalyticsEventTracker('Contact');
+      gaEventTracker(contactData.name, contactData.message);
     } catch (error) {
       enqueueSnackbar(error.toString(), {variant: 'error'});
     }
@@ -73,7 +77,9 @@ export default function Contact() {
   }, [])
 
   return (
+
     <Fragment>
+ <script   src="/js/gtag.js"> </script>
       <Session.SessionPanel>
         {shownMessage ? 
           <Session.Message message={dictionary.session.signUpMessage} /> : 
@@ -86,5 +92,6 @@ export default function Contact() {
         }
       </Session.SessionPanel>
     </Fragment>
+
   );
 }
