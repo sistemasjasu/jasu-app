@@ -208,7 +208,7 @@ const dictionary = new LocalizedStrings({
             userNotFound: "User not found",
             userAlreadyConfirmed: "User {0} is already verified",
             confirmMessage: "User {0} has been verified",
-            acceptTxt: "By Checking, this checkbox , I hereby provide my express consent to receive text messages in accordance with our Privacy Policy from JASU.",
+            acceptTxt: "By checking this box, you agree to receive text messages from JASU. You may reply STOP to opt-out at any time. Reply HELP for assistance. Message and data rates may apply. Message frequency will vary.",
             acceptForm: "I understand that upon submission of this form, I may opt out of receiving further text messages at any time by replying STOP.",
         },
         nav: {
@@ -222,7 +222,7 @@ const dictionary = new LocalizedStrings({
             search: "Search",
             serverError: "Failed connection to server",
             localesError: "Failed to retrieve available languages",
-            notice: "Privacy Notice",
+            notice: "Privacy Policy",
         },
         footer: {
             USOffice: "Corporative Office USA",
