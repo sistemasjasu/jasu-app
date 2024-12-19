@@ -15,5 +15,5 @@ const useStyles = makeStyles(theme => ({
 export default function WhatsAppButton () {
     const classes = useStyles();
 
-    return <Fab className={classes.whatsAppButton} href='https://wa.me/+13056992843' target="_blank"><WhatsApp fontSize='large'/></Fab>
+    return <Fab className={classes.whatsAppButton} href='https://wa.me/+17869873950' target="_blank"><WhatsApp fontSize='large'/></Fab>
 }
