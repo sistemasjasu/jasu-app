@@ -155,6 +155,7 @@ export default function Footer() {
             <Box className={classes.sectionCopyright}>
                 <Box className={classes.copyContent}>
                     <Typography className={classes.buttonsItem} onClick={() => router.push('/notice')}>{dictionary.nav.notice}</Typography>
+  <Typography className={classes.buttonsItem} onClick={() => router.push('/terms')}>{dictionary.nav.terms}</Typography>
                     <Typography className={classes.text}>{dictionary.footer.emailUs}</Typography>
                     <Typography className={classes.text}>{dictionary.footer.copyright}</Typography>
                 </Box>

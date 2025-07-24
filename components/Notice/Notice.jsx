@@ -62,9 +62,9 @@ export default function Notice({ children }) {
 
 
                 {
-                    dictionary.nav.notice == 'Privacy Notice' ?
-                        <div class="row text-justify" className={classes.notice}>
-                            <div class="col-12 mt-3" className={classes.noticeP}>
+                    dictionary.nav.notice == 'Privacy Policy' ?
+                        <div className="row text-justify {classes.notice}"  >
+                            <div className="col-12 mt-3 {classes.noticeP}"  >
 
 
                                 The following Personal Data Protection Policy (hereinafter, "Privacy Policy") regulates
@@ -72,7 +72,7 @@ export default function Notice({ children }) {
                                 protection.
                             </div>
                             <div className={classes.noticeS}></div>
-                            <div class="col-12 mt-3 " >
+                            <div className="col-12 mt-3 " >
 
                                 <b className={classes.noticeT}>
 
@@ -299,8 +299,8 @@ export default function Notice({ children }) {
                         </div>
 
                         :
-                        <div class="row text-justify" className={classes.notice}>
-                            <div class="col-12 mt-3" className={classes.noticeP}>
+                        <div className="row text-justify {classes.notice}"  >
+                            <div className="col-12 mt-3 {classes.noticeP}"  >
 
 
                                 La presente Política de protección de datos personales (en adelante, “Política de
@@ -308,7 +308,7 @@ export default function Notice({ children }) {
                                 con lo establecido en la legislación aplicable en materia de protección de datos.
                             </div>
                             <div className={classes.noticeS}></div>
-                            <div class="col-12 mt-3 " >
+                            <div className="col-12 mt-3 " >
 
                                 <b className={classes.noticeT}>
 
