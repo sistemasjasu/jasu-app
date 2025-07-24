@@ -260,7 +260,9 @@ class JasuApp extends App {
             agent = data.agent
 
             //Save cookie if not created
-            if(ctx.req && !cookies.agent) ctx.res.setHeader('Set-Cookie', `agent=${agent.id}; Domain=.${baseConfig.rootDomain}; Path=/; Secure; Max-Age: 2147483647;`);
+            if(ctx.req && !cookies.agent) {
+  ctx.res.setHeader('Set-Cookie', `agent=${agent.id}; Domain=.${baseConfig.rootDomain}; Path=/; Secure; SameSite=None; Max-Age=2147483647; HttpOnly`);
+}
 
             let pageProps = {};
             if (Component)
