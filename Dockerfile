@@ -1,18 +1,39 @@
-# Dockerfile
-# base image
-FROM node:14
-# create & set working directory
-# RUN mkdir -p /usr/src/app
+FROM node:20-alpine AS deps
 WORKDIR /app
-# Copy new files or directories into the filesystem of the container
-COPY package*.json /app/
-# install dependencies
-RUN npm ci
-# copy source files
-COPY . /app/
-# build app
+COPY package*.json ./
+RUN npm ci --only=production && \
+    npm ci --only=development
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
 RUN npm run build
-# Expose internal system to port
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/next.config.js ./
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package*.json ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+
+USER nextjs
+
 EXPOSE 3000
+
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
 CMD ["npm", "start"]
