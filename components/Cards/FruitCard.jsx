@@ -8,23 +8,24 @@ import { Context } from "../App";
 
 const useStyles = makeStyles((theme) => ({
   root: {
-    border: '1px solid #EFEFEC',
+   /*  border: '1px solid #EFEFEC', */
     borderRadius: theme.spacing(1),
     cursor: 'pointer',
-    background: 'linear-gradient(#EFF0EF 50%, #FFFFFF 50%)',
+   /*  background: 'linear-gradient(#EFF0EF 50%, #FFFFFF 50%)', */
+   backgroundColor: '#ffffff',
     position: 'relative',
     aspectRatio: 1,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  }/* ,
   decoration:{
     position: 'absolute',
     top: '50%',
     width: '100%',
     transform: 'translateY(-95%)',
-  },
+  } */,
   img: {
     maxHeight: "50%",
     marginInline: "auto",
@@ -58,7 +59,7 @@ export default function FruitCard({ img="", title="", url="#", className=''}) {
   return (
     <Link href={url}>
       <Card className={`${classes.root} ${className}`} elevation={0}>
-        <img src="/svg/decoration-light.svg" className={classes.decoration}/>
+        {/* <img src="/svg/decoration-light.svg" className={classes.decoration}/> */}
         {loading ? 
           <Skeleton variant="circle" className={classes.imgSkeleton}/> :
           <img src={img} alt={title} className={classes.img} style={title.length > 0 ? {} : {maxHeight: '70%', maxWidth: '70%'}}/>

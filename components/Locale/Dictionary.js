@@ -83,7 +83,7 @@ const dictionary = new LocalizedStrings({
             EUROffice: "Oficina en Europa",
             MXOffice: "Oficina en México",
             emailUs: "Escríbenos: info@jasu.us",
-            copyright: "Copyright 2022 Jasu, Todos los derechos reservados",
+            copyright: "Copyright 2025 Jasu, Todos los derechos reservados",
         },
         home: {
             citrus: "Citricos",
@@ -231,7 +231,7 @@ const dictionary = new LocalizedStrings({
             EUROffice: "Europe Office",
             MXOffice: "Mexico's office",
             emailUs: "Contact us: info@jasu.us",
-            copyright: "Copyright 2022 Jasu, All rights reserved",
+            copyright: "Copyright 2025 Jasu, All rights reserved",
         },
         home: {
             citrus: "Citrus",
