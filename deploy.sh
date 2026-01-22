@@ -72,3 +72,6 @@ else
   echo "⚠️ No se pudo verificar la respuesta HTTP. Revisa los logs con:"
   echo "   docker logs $APP_NAME"
 fi
+echo "🧽 Limpiando imágenes antiguas..."
+docker image prune -f >/dev/null 2>&1
+

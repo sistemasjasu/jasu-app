@@ -15,7 +15,6 @@ const useStyles = makeStyles(theme => ({
     sectionContact:{
         backgroundColor: '#F4F4F4',
         background: 'url(/svg/leaf.svg)',
-        
     },
     contactContent: {
         display: 'flex',
@@ -77,6 +76,17 @@ const useStyles = makeStyles(theme => ({
         paddingTop: theme.spacing(2),
         [theme.breakpoints.up('lg')]: {
             textAlign: 'right',
+        }
+    },
+    kosherLogo:{
+        width: 120,
+        height: 120,
+        paddingBottom: theme.spacing(2),
+        alignSelf: 'center',
+        [theme.breakpoints.up('lg')]: {
+            width: 200,
+            height: 200,
+            alignSelf: 'flex-start',
         }
     },
     copyContent:{
@@ -146,6 +156,9 @@ export default function Footer() {
                         <ContactCard name={dictionary.footer.USOffice} phone="+1 305-699-4113" address="2665 S. Bayshore Dr. Suite 220 Miami, FL 33133"/>
                         <ContactCard name={dictionary.footer.EUROffice} phone="+34 91 076 2755" address="Paseo de la Castellana 77 Madrid, España 28046"/>
                         <ContactCard name={dictionary.footer.MXOffice} phone="+52 55 8526-6118" address="Avenida Oaxaca 86-205 CDMX, México 06700"/>
+                        <Box className={classes.contactCard}>
+                            <img src="https://assets.jasu.us/logos/kosher-parve-color.png" alt="Kosher Parve" className={classes.kosherLogo}/>
+                        </Box>
                     </Box>
                     <Box className={classes.contactCard}>
                         <img src="/svg/jasu-logo.svg" alt="Jasu" className={classes.logoJasu}/>

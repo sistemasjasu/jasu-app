@@ -22,6 +22,16 @@ export default function newPassword() {
 
   const submitRedeemRecoveryRequest = useCallback(async () => {
 
+    // Validar que las contraseñas existan
+    if (!passwords.password || !passwords.confirmPassword) {
+      return enqueueSnackbar(dictionary.session.passMismatch, {variant: 'warning'});
+    }
+
+    // Validar que las contraseñas coincidan
+    if (passwords.password !== passwords.confirmPassword) {
+      return enqueueSnackbar(dictionary.session.passMismatch, {variant: 'warning'});
+    }
+
     const submit = async () => {
         const {errors, data} = await apolloClient.mutate({
             mutation: redeemRecovery,
@@ -30,11 +40,18 @@ export default function newPassword() {
                 recovery: recoverId ? recoverId : '',
             }
         });
-        if (errors) if (errors.length > 0) throw new Error(errors[0].message);
+        // Si hay errores GraphQL, son errores del sistema (red, servidor, etc.)
+        // Los casos de negocio (token expirado/inválido) ahora vienen en data.redeemRecovery.status
+        if (errors && errors.length > 0) {
+            throw new Error(errors[0].message || dictionary.session.newPasswordError);
+        }
+        // El servidor ahora siempre retorna RecoveryResponse con status
+        if (!data || !data.redeemRecovery) {
+            throw new Error(dictionary.session.newPasswordError);
+        }
         return data.redeemRecovery;
     };
 
-    if (passwords.password != passwords.confirmPassword) return enqueueSnackbar(dictionary.session.passMismatch, {variant: 'warning'});
     const response = await submit();
     if (!response) return enqueueSnackbar(dictionary.session.newPasswordError, {variant: 'warning'});
     switch (response.status) {
@@ -47,7 +64,7 @@ export default function newPassword() {
       default:
           break;
     }
-  }, [passwords]);
+  }, [passwords, apolloClient, recoverId, enqueueSnackbar, dictionary]);
 
   const onSubmit = async (event) => {
     setLoading(true);
@@ -55,7 +72,10 @@ export default function newPassword() {
     try {
       await submitRedeemRecoveryRequest()
     } catch (error) {
-      enqueueSnackbar(error.toString(), {variant: 'error'})
+      // Si el error ya contiene un mensaje específico, mostrarlo
+      // De lo contrario, mostrar un mensaje genérico
+      const errorMessage = error.message || error.toString();
+      enqueueSnackbar(errorMessage, {variant: 'error'})
     }
     setLoading(false);
   }
